@@ -42,61 +42,61 @@ A sample retail transaction dataset containing **10 transactions** across **4 gr
 
 ## Program & Output
 
-import pandas as pd
-from mlxtend.preprocessing import TransactionEncoder
-from mlxtend.frequent_patterns import apriori, association_rules
-
-# Create transaction dataset
-transactions = [
-    ['Milk', 'Bread', 'Eggs'],
-    ['Milk', 'Bread'],
-    ['Milk', 'Eggs'],
-    ['Bread', 'Butter'],
-    ['Milk', 'Bread', 'Butter', 'Eggs'],
-    ['Bread', 'Eggs'],
-    ['Milk', 'Butter'],
-    ['Milk', 'Bread', 'Butter'],
-    ['Bread', 'Butter', 'Eggs'],
-    ['Milk', 'Bread', 'Butter', 'Eggs']
-]
-
-# Convert transactions into one-hot encoding
-te = TransactionEncoder()
-te_array = te.fit(transactions).transform(transactions)
-
-df = pd.DataFrame(te_array, columns=te.columns_)
-
-print("Encoded Transaction Data:")
-print(df)
-
-# Find frequent itemsets
-frequent_itemsets = apriori(
-    df, min_support=0.3, use_colnames=True
-)
-
-print("\nFrequent Itemsets:")
-print(frequent_itemsets)
-
-# Generate association rules
-rules = association_rules(
-    frequent_itemsets,
-    metric="lift",
-    min_threshold=1.0
-)
-
-# Filter strong association rules
-strong_rules = rules[
-    (rules['confidence'] >= 0.6) &
-    (rules['lift'] > 1)
-]
-
-print("\nStrong Association Rules:")
-print(strong_rules[
-    ['antecedents', 'consequents',
-     'support', 'confidence', 'lift']
-].to_string(index=False))
-
-print("\nMarket Basket Analysis Completed!")
+        import pandas as pd
+        from mlxtend.preprocessing import TransactionEncoder
+        from mlxtend.frequent_patterns import apriori, association_rules
+        
+        # Create transaction dataset
+        transactions = [
+            ['Milk', 'Bread', 'Eggs'],
+            ['Milk', 'Bread'],
+            ['Milk', 'Eggs'],
+            ['Bread', 'Butter'],
+            ['Milk', 'Bread', 'Butter', 'Eggs'],
+            ['Bread', 'Eggs'],
+            ['Milk', 'Butter'],
+            ['Milk', 'Bread', 'Butter'],
+            ['Bread', 'Butter', 'Eggs'],
+            ['Milk', 'Bread', 'Butter', 'Eggs']
+        ]
+        
+        # Convert transactions into one-hot encoding
+        te = TransactionEncoder()
+        te_array = te.fit(transactions).transform(transactions)
+        
+        df = pd.DataFrame(te_array, columns=te.columns_)
+        
+        print("Encoded Transaction Data:")
+        print(df)
+        
+        # Find frequent itemsets
+        frequent_itemsets = apriori(
+            df, min_support=0.3, use_colnames=True
+        )
+        
+        print("\nFrequent Itemsets:")
+        print(frequent_itemsets)
+        
+        # Generate association rules
+        rules = association_rules(
+            frequent_itemsets,
+            metric="lift",
+            min_threshold=1.0
+        )
+        
+        # Filter strong association rules
+        strong_rules = rules[
+            (rules['confidence'] >= 0.6) &
+            (rules['lift'] > 1)
+        ]
+        
+        print("\nStrong Association Rules:")
+        print(strong_rules[
+            ['antecedents', 'consequents',
+             'support', 'confidence', 'lift']
+        ].to_string(index=False))
+        
+        print("\nMarket Basket Analysis Completed!")
 
 ## Output
     Encoded Transaction Data:
